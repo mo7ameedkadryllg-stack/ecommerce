@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Price List - NovaStore{% endblock %}
+
+{% block content %}
+<div class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="mb-2">Price List & Discount Tiers</h1>
+      <p class="muted">Simple pricing tiers and discounts to help you save more when buying in bulk.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center">
+          <h5 class="card-title">Standard</h5>
+          <p class="muted">Single-item purchases</p>
+          <div class="my-3 display-6">Retail Price</div>
+          <ul class="list-unstyled muted mb-4">
+            <li>Single-item pricing</li>
+            <li>No minimum</li>
+          </ul>
+          <a href="{% url 'products:product_list' %}" class="btn btn-outline-primary">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center border-primary">
+          <h5 class="card-title">Bulk Discount</h5>
+          <p class="muted">Save more when buying multiple units</p>
+          <div class="my-3 display-6">5% - 15% off</div>
+          <ul class="list-unstyled muted mb-4">
+            <li>5+ items: 5% off</li>
+            <li>20+ items: 10% off</li>
+            <li>100+ items: 15% off</li>
+          </ul>
+          <a href="{% url 'products:product_list' %}" class="btn btn-primary">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center">
+          <h5 class="card-title">Wholesale</h5>
+          <p class="muted">Large quantity pricing for businesses</p>
+          <div class="my-3 display-6">Contact Us</div>
+          <ul class="list-unstyled muted mb-4">
+            <li>Custom pricing</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a href="{% url 'products:product_list' %}" class="btn btn-outline-primary">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed - NovaStore{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <div class="mb-4">
+    <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width:80px;height:80px;background:linear-gradient(135deg,#22c55e,#16a34a);">
+      <i class="fa fa-check fa-2x text-white"></i>
+    </div>
+  </div>
+  <h2 class="mb-2">Thank you for your purchase!</h2>
+  <p class="text-muted mb-1">Your order has been placed successfully.</p>
+  <p class="mb-4"><strong>Order ID:</strong> #{{ order.pk }}</p>
+  <div class="d-flex justify-content-center gap-3">
+    <a class="btn btn-primary" href="{% url 'products:product_list' %}"><i class="fa fa-arrow-right me-1"></i>Continue Shopping</a>
+    <a class="btn btn-outline-secondary" href="{% url 'orders:order_history' %}"><i class="fa fa-list me-1"></i>View Orders</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<h3>Your Cart</h3>
+{% if items %}
+  <form method="post" action="{% url 'cart:update' %}">
+    {% csrf_token %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            <td>{{ it.product.name }}</td>
+            <td>${{ it.product.price }}</td>
+            <td>
+              <div class="d-flex">
+                <form method="post" action="{% url 'cart:update' %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="product_id" value="{{ it.product.pk }}">
+                  <input type="hidden" name="action" value="decrease">
+                  <button class="btn btn-sm btn-outline-secondary">-</button>
+                </form>
+                <div class="px-2">{{ it.quantity }}</div>
+                <form method="post" action="{% url 'cart:update' %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="product_id" value="{{ it.product.pk }}">
+                  <input type="hidden" name="action" value="increase">
+                  <button class="btn btn-sm btn-outline-secondary">+</button>
+                </form>
+              </div>
+            </td>
+            <td>${{ it.subtotal }}</td>
+            <td>
+              <form method="post" action="{% url 'cart:remove' %}">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ it.product.pk }}">
+                <button class="btn btn-sm btn-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </form>
+
+  <div class="d-flex justify-content-between">
+    <div>
+      <form method="post" action="{% url 'cart:clear' %}">{% csrf_token %}<button class="btn btn-outline-danger">Clear Cart</button></form>
+    </div>
+    <div>
+      <h4>Total: ${{ total }}</h4>
+      <a class="btn btn-primary" href="#">Proceed to Checkout</a>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">Your cart is empty.</div>
+{% endif %}
+{% endblock %}

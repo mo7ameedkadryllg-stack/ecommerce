@@ -1,0 +1,145 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}NovaStore{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body data-theme="light">
+
+    {% with current_path=request.path %}
+    <nav class="navbar navbar-expand-lg site-navbar py-2">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center text-decoration-none" href="{% url 'products:product_list' %}">
+          <div class="brand-icon me-2">N</div>
+          <div class="brand-logo">Nova<span class="accent">Store</span></div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link {% if '/products/' in current_path %}active{% endif %}" href="{% url 'products:product_list' %}">Products</a></li>
+            <li class="nav-item"><a class="nav-link {% if '/features/' in current_path %}active{% endif %}" href="{% url 'features' %}">Features</a></li>
+            <li class="nav-item"><a class="nav-link {% if '/pricing/' in current_path %}active{% endif %}" href="{% url 'pricing' %}">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link {% if '/company/' in current_path %}active{% endif %}" href="{% url 'company' %}">Company</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center ms-lg-auto mt-3 mt-lg-0">
+            <form class="d-none d-lg-flex me-3" method="get" action="{% url 'products:product_list' %}">
+              <input name="q" class="form-control form-control-sm" type="search" placeholder="Search products" value="{{ request.GET.q|default:'' }}">
+            </form>
+
+            <button id="themeBtn" class="theme-toggle me-2" title="Toggle theme"><i class="fa fa-moon"></i></button>
+
+            <a class="icon-btn" href="{% url 'accounts:profile' %}" title="Profile"><i class="fa fa-user"></i></a>
+            <a class="icon-btn position-relative" href="{% url 'cart:detail' %}" title="Cart">
+              <i class="fa fa-shopping-cart"></i>
+              <span class="badge bg-danger rounded-pill" style="font-size:.6rem;position:absolute;top:-6px;right:-8px;">{{ cart_item_count|default:0 }}</span>
+            </a>
+
+            <a class="btn cta-btn ms-3 d-none d-md-inline-block" href="{% url 'products:product_list' %}">Shop Now</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    {% endwith %}
+
+    <main class="container mt-4">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer mt-5">
+      <div class="container">
+        <div class="row g-4 py-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="d-flex align-items-center mb-3">
+              <div class="brand-icon me-2" style="width:32px;height:32px;font-size:14px;">N</div>
+              <div class="brand-logo" style="font-size:1.1rem;">Nova<span class="accent">Store</span></div>
+            </div>
+            <p class="text-muted-custom small">Fast, reliable and customer-focused online shopping. Quality products delivered to your door.</p>
+          </div>
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="footer-heading">Shop</h6>
+            <ul class="footer-links">
+              <li><a href="{% url 'products:product_list' %}">Products</a></li>
+              <li><a href="{% url 'features' %}">Features</a></li>
+              <li><a href="{% url 'pricing' %}">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="footer-heading">Account</h6>
+            <ul class="footer-links">
+              <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
+              <li><a href="{% url 'cart:detail' %}">Cart</a></li>
+              <li><a href="{% url 'orders:order_history' %}">Orders</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h6 class="footer-heading">Company</h6>
+            <ul class="footer-links">
+              <li><a href="{% url 'company' %}">About Us</a></li>
+            </ul>
+            <div class="social-icons mt-3">
+              <a href="#" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom text-center py-3">
+          <small class="text-muted-custom">&copy; {% now "Y" %} NovaStore. All rights reserved.</small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/csrf.js' %}"></script>
+
+    <script>
+      // Theme toggle (persist in localStorage)
+      (function(){
+        const body = document.body;
+        const key = 'novastore-theme';
+        const btn = document.getElementById('themeBtn');
+        const icon = btn && btn.querySelector('i');
+
+        function setTheme(t){
+          body.setAttribute('data-theme', t);
+          if(t === 'dark') body.classList.add('dark'); else body.classList.remove('dark');
+          localStorage.setItem(key, t);
+          if(icon){ icon.className = t === 'dark' ? 'fa fa-sun' : 'fa fa-moon'; }
+        }
+
+        const saved = localStorage.getItem(key) || 'light';
+        setTheme(saved);
+
+        if(btn){
+          btn.addEventListener('click', function(){
+            const current = body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+          });
+        }
+      })();
+    </script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

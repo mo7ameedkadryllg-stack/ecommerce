@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - NovaStore{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'products:product_list' %}">Products</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'products:product_list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card overflow-hidden">
+      {% if product.image and product.image.name %}
+        <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}" style="max-height:450px;object-fit:cover;width:100%;">
+      {% elif product.image_url %}
+        <img src="{{ product.image_url }}" class="img-fluid" alt="{{ product.name }}" style="max-height:450px;object-fit:cover;width:100%;">
+      {% else %}
+        <div class="d-flex align-items-center justify-content-center" style="height:400px;background:linear-gradient(135deg,var(--primary-color),var(--accent-color));">
+          <i class="fa fa-box-open fa-5x" style="color:rgba(255,255,255,0.4);"></i>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <span class="badge bg-secondary mb-2">{{ product.category.name }}</span>
+    <h2 class="mb-2">{{ product.name }}</h2>
+    <h3 class="mb-3" style="color:var(--primary-color);">${{ product.price }}</h3>
+
+    <div class="mb-3">
+      {% if product.stock > 0 %}
+        <span class="badge bg-success-subtle text-success px-3 py-2"><i class="fa fa-check-circle me-1"></i>In Stock ({{ product.stock }} available)</span>
+      {% else %}
+        <span class="badge bg-danger-subtle text-danger px-3 py-2"><i class="fa fa-times-circle me-1"></i>Out of Stock</span>
+      {% endif %}
+    </div>
+
+    <p class="mb-4" style="line-height:1.7;">{{ product.description }}</p>
+
+    {% if product.stock > 0 %}
+    <form method="post" action="{% url 'cart:add' product.pk %}">
+      {% csrf_token %}
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <label class="fw-bold">Quantity:</label>
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="max-width:100px;">
+      </div>
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <button class="btn btn-primary btn-lg px-5"><i class="fa fa-cart-plus me-2"></i>Add to Cart</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

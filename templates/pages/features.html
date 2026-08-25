@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Features - NovaStore{% endblock %}
+
+{% block content %}
+<div class="py-4">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="mb-2">Why Shop with NovaStore</h1>
+      <p class="muted">Fast, reliable and customer-focused shopping experience.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="mb-3 display-6 text-primary"><i class="fa fa-shipping-fast"></i></div>
+          <h5 class="card-title">Fast Shipping</h5>
+          <p class="card-text muted">Get your orders delivered quickly with multiple shipping options and real-time tracking.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="mb-3 display-6 text-primary"><i class="fa fa-headset"></i></div>
+          <h5 class="card-title">24/7 Support</h5>
+          <p class="card-text muted">Our support team is available around the clock to help with orders and returns.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="mb-3 display-6 text-primary"><i class="fa fa-star"></i></div>
+          <h5 class="card-title">High Quality</h5>
+          <p class="card-text muted">We curate top-quality products and verify sellers to ensure satisfaction.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="mb-3 display-6 text-primary"><i class="fa fa-lock"></i></div>
+          <h5 class="card-title">Secure Payments</h5>
+          <p class="card-text muted">Your data is safe with our secure, encrypted payment processing.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="mb-3 display-6 text-primary"><i class="fa fa-rotate-left"></i></div>
+          <h5 class="card-title">Easy Returns</h5>
+          <p class="card-text muted">Not satisfied? Return your items easily with our hassle-free returns policy.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="mb-3 display-6 text-primary"><i class="fa fa-magnifying-glass"></i></div>
+          <h5 class="card-title">Fast Search</h5>
+          <p class="card-text muted">Find exactly what you're looking for with our powerful, fast search engine.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 text-center">
+      <a class="btn btn-primary btn-lg" href="{% url 'products:product_list' %}">Start Shopping</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

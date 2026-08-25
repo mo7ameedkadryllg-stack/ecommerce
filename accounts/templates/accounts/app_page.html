@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ app.name }}</title></head>
+<body>
+    <h2>📱 {{ app.name }}</h2>
+    <p>{{ app.desc }}</p>
+    <p>{{ app.name }}</p>
+    <a href="{% url 'dashboard_home' %}">return to master board</a>
+</body>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app.name }} — App</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h1 class="login-title">{{ app.name }}</h1>
+            <p class="login-subtitle">{{ app.desc }}</p>
+            <div style="margin-top:18px">
+                <a class="login-btn" href="/accounts/dashboard/">Back to dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

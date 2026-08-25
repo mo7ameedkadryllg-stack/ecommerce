@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <link rel="stylesheet" href="{% static 'accounts/css/login.css' %}">
+</head>
+<body>
+  <div style="max-width:1000px;margin:40px auto;padding:20px">
+    <h1>Products</h1>
+    <p>This is a placeholder product listing. Add product models and real data later.</p>
+    <ul>
+      {% for p in products %}
+        <li>{{ p }}</li>
+      {% empty %}
+        <li>No products yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

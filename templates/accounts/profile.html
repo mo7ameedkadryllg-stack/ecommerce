@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - NovaStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card p-4">
+      <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary-color),var(--accent-color));color:#fff;font-size:2rem;font-weight:800;">
+          {{ user.first_name|default:user.email|first|upper }}
+        </div>
+        <h4 class="mb-0">{{ user.get_full_name }}</h4>
+        <p class="text-muted">{{ user.email }}</p>
+      </div>
+
+      <div class="border-top pt-3">
+        <div class="row mb-2">
+          <div class="col-5 text-muted"><i class="fa fa-envelope me-2"></i>Email</div>
+          <div class="col-7">{{ user.email }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted"><i class="fa fa-user me-2"></i>First Name</div>
+          <div class="col-7">{{ user.first_name|default:"—" }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted"><i class="fa fa-user me-2"></i>Last Name</div>
+          <div class="col-7">{{ user.last_name|default:"—" }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-5 text-muted"><i class="fa fa-calendar me-2"></i>Member Since</div>
+          <div class="col-7">{{ user.date_joined|date:"M d, Y" }}</div>
+        </div>
+      </div>
+
+      <div class="border-top pt-3 mt-3 d-flex flex-wrap gap-2">
+        <a href="{% url 'orders:order_history' %}" class="btn btn-outline-primary"><i class="fa fa-list me-1"></i>My Orders</a>
+        <a href="{% url 'cart:detail' %}" class="btn btn-outline-secondary"><i class="fa fa-shopping-cart me-1"></i>My Cart</a>
+        <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger ms-auto"><i class="fa fa-sign-out-alt me-1"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="{% static 'accounts/css/login.css' %}">
+<style>
+    /* small override to make dashboard readable with the same stylesheet */
+    .dashboard { max-width: 1100px; margin: 40px auto; padding: 20px; }
+    .shortcuts { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; }
+    .shortcut-card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); text-align:center; }
+    .shortcut-card a { text-decoration:none; color:inherit; display:block; }
+    .shortcut-title { font-weight:600; margin-bottom:8px; }
+    .top-actions { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+</style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="top-actions">
+    <h1>Dashboard</h1>
+    <div>
+        <a href="/accounts/logout/" class="login-btn">Logout</a>
+    </div>
+    </div>
+
+    <p>Click a shortcut to open its app page.</p>
+    <div class="shortcuts">
+    {% for item in shortcuts %}
+        <div class="shortcut-card">
+        <a href="{% url 'accounts:app_launcher' item.slug %}">
+            <div class="shortcut-title">{{ item.name }}</div>
+            <div class="shortcut-desc">{{ item.desc }}</div>
+        </a>
+        </div>
+    {% endfor %}
+    </div>
+</div>
+</body>
+</html>
